@@ -271,12 +271,12 @@ function asciiMark(p, rows, top = PAD) {
     const cov = hit / (N * M);
     const ch = RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(cov * (RAMP.length - 1))))];
     let fill = p.orchid, cls = '', delay = 0;
-    if (tip > hit / 2) { fill = p.aqua; cls = 'tip'; }
+    if (tip > hit / 2) { fill = p.aqua; cls = 'tip'; delay = 1.3 - 3.6; }  // flares as the pulse arrives
     else if (onStrand > hit / 2) {
       // Same gradient as the mark: orchid at the loop, aqua by 70% of the way up.
       const t = Math.min(1, ((g.cy - ys / onStrand) / (g.cy - g.top)) / 0.7);
       fill = mix(p.orchid, p.aqua, Math.max(0, t));
-      cls = 'sig'; delay = (1 - t) * 1.2;  // the pulse climbs the strand, root first
+      cls = 'sig'; delay = t * 1.2 - 3.6;  // negative = already in phase on load; the pulse leaves the loop and climbs outwards: root first, tip last
     }
     const x = PAD + col * CW, y = top + (row + 0.78) * LH;
     out.push(`<text x="${x}" y="${y.toFixed(1)}" fill="${fill}"${cls ? ` class="${cls}" style="animation-delay:${delay.toFixed(2)}s"` : ''}>${esc(ch)}</text>`);
@@ -297,7 +297,7 @@ function card(theme, data, vars) {
   const css = `text{font-family:${MONO};font-size:${FS}px}
 .sig{animation:pulse 3.6s ease-in-out infinite}.tip{animation:blink 3.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.55}25%{opacity:1}50%{opacity:.55}}
-@keyframes blink{0%,100%{opacity:1}55%{opacity:.4}}
+@keyframes blink{0%,100%{opacity:.6}25%{opacity:1}50%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.sig,.tip{animation:none}}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(plainText(cmd ? [cmd, ...rows] : rows))}">
 <style>${css}</style>
